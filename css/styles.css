@@ -1,0 +1,462 @@
+/* ============================================================
+   CSS Custom Properties
+   ============================================================ */
+:root {
+  /* Colors */
+  --color-bg:           #f5f7fa;
+  --color-surface:      #ffffff;
+  --color-border:       #d1d5db;
+  --color-text:         #1f2937;
+  --color-text-muted:   #6b7280;
+  --color-primary:      #4f46e5;
+  --color-primary-dark: #4338ca;
+  --color-danger:       #dc2626;
+  --color-warning-bg:   #fef3c7;
+  --color-warning-text: #92400e;
+
+  /* Spacing */
+  --space-xs:  0.25rem;   /*  4px */
+  --space-sm:  0.5rem;    /*  8px */
+  --space-md:  1rem;      /* 16px */
+  --space-lg:  1.5rem;    /* 24px */
+  --space-xl:  2rem;      /* 32px */
+  --space-2xl: 3rem;      /* 48px */
+
+  /* Border radius */
+  --radius-sm: 0.25rem;   /*  4px */
+  --radius-md: 0.5rem;    /*  8px */
+  --radius-lg: 0.75rem;   /* 12px */
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Helvetica, Arial, sans-serif;
+  --font-size-sm:   0.875rem;  /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-lg:   1.125rem;  /* 18px */
+  --font-size-xl:   1.25rem;   /* 20px */
+  --font-size-2xl:  1.5rem;    /* 24px */
+  --line-height:    1.5;
+}
+
+/* ============================================================
+   Base Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   Base Typography & Body
+   ============================================================ */
+html {
+  font-size: 100%; /* respect user browser font-size preference */
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+p {
+  line-height: var(--line-height);
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ============================================================
+   Page Layout — Responsive (Task 2.2)
+   Requirements: 3.1, 6.1
+   ============================================================ */
+
+/* Sticky header — always visible at the top without scrolling */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+header h1 {
+  font-size: var(--font-size-xl);
+  color: var(--color-primary);
+}
+
+#balance-display {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* Main content — single-column, fluid from 320px to 1920px */
+main {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  /* Prevent any child from causing horizontal overflow */
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Prevent horizontal scrolling at the document level */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Ensure all direct children of main never exceed the viewport */
+main > * {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   Input Form Section (Task 2.3)
+   Requirements: 1.1, 1.2, 1.4, 1.5, 6.2
+   ============================================================ */
+
+#form-section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+#form-section h2 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-md);
+  color: var(--color-text);
+}
+
+#transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Shared styles for text input, number input, and select */
+#transaction-form input[type="text"],
+#transaction-form input[type="number"],
+#transaction-form select {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  /* Remove default number input spinners in Firefox */
+  -moz-appearance: textfield;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Remove default number input spinners in Chrome/Safari/Edge */
+#transaction-form input[type="number"]::-webkit-inner-spin-button,
+#transaction-form input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Placeholder text color */
+#transaction-form input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Hover state for inputs and select */
+#transaction-form input[type="text"]:hover,
+#transaction-form input[type="number"]:hover,
+#transaction-form select:hover {
+  border-color: var(--color-primary);
+}
+
+/* Visible focus indicators for keyboard navigation (Req 6.2) */
+#transaction-form input[type="text"]:focus,
+#transaction-form input[type="number"]:focus,
+#transaction-form select:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+/* Submit button */
+#transaction-form button[type="submit"] {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#transaction-form button[type="submit"]:hover {
+  background-color: var(--color-primary-dark);
+}
+
+/* Visible focus indicator on submit button for keyboard navigation (Req 6.2) */
+#transaction-form button[type="submit"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+#transaction-form button[type="submit"]:active {
+  background-color: var(--color-primary-dark);
+  box-shadow: none;
+}
+
+/* Inline error messages (Req 1.4, 1.5) */
+#form-errors {
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height);
+  min-height: 0;
+}
+
+#form-errors:not(:empty) {
+  margin-top: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-md);
+}
+
+/* Each error line rendered as a paragraph or list item inside #form-errors */
+#form-errors p,
+#form-errors li {
+  margin: 0;
+  padding: 0;
+}
+
+#form-errors ul {
+  list-style: disc;
+  padding-left: var(--space-md);
+  margin: 0;
+}
+
+/* ============================================================
+   Transaction List Section (Task 2.4)
+   Requirements: 2.1, 2.2, 2.3, 2.5
+   ============================================================ */
+
+#list-section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  /* Fixed max-height with vertical scroll when entries overflow (Req 2.2) */
+  max-height: 400px;
+  overflow-y: auto;
+  /* Smooth scrollbar appearance */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+/* Webkit scrollbar styling */
+#list-section::-webkit-scrollbar {
+  width: 6px;
+}
+
+#list-section::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#list-section::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+/* Transaction list — remove default list styling */
+#transaction-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Each transaction row (Req 2.1, 2.3) */
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  /* Prevent any single row from overflowing horizontally */
+  min-width: 0;
+}
+
+/* Item name — grows to fill available space, truncates if too long */
+#transaction-list li .item-name {
+  flex: 1 1 auto;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* Amount — fixed width, right-aligned, monospace for alignment */
+#transaction-list li .item-amount {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* Category badge */
+#transaction-list li .item-category {
+  flex: 0 0 auto;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 0.125rem var(--space-sm);
+  white-space: nowrap;
+}
+
+/* Delete button */
+#transaction-list li .delete-btn {
+  flex: 0 0 auto;
+  padding: var(--space-xs) var(--space-sm);
+  background-color: transparent;
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+#transaction-list li .delete-btn:hover {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+#transaction-list li .delete-btn:focus-visible {
+  outline: 2px solid var(--color-danger);
+  outline-offset: 2px;
+}
+
+/* Empty-state message (Req 2.5) — visually distinct from regular rows */
+#transaction-list li.empty-state {
+  justify-content: center;
+  background-color: transparent;
+  border: 2px dashed var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+}
+
+/* ============================================================
+   Chart Section (Task 2.5)
+   Requirements: 4.5
+   ============================================================ */
+
+#chart-section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* Canvas — constrained so the chart never overflows its container */
+#chart-section canvas {
+  display: block;
+  width: 100% !important;
+  max-width: 480px;
+  height: auto !important;
+}
+
+/* Placeholder text — centered, muted, italic; visible when not [hidden] */
+#chart-placeholder {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  padding: var(--space-lg) var(--space-md);
+  width: 100%;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* ============================================================
+   Storage Warning Banner (Task 2.5)
+   Requirements: 5.4
+   ============================================================ */
+
+/* Fixed banner at the bottom of the viewport — non-blocking (Req 5.4) */
+#storage-warning {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-align: center;
+  padding: var(--space-sm) var(--space-lg);
+  border-top: 1px solid #fcd34d;
+  /* Hidden by default via the [hidden] attribute; shown by JS removing it */
+}

@@ -1,0 +1,15 @@
+{
+  "name": "expense-budget-visualizer-tests",
+  "version": "1.0.0",
+  "description": "Property-based tests for the Expense & Budget Visualizer",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "test:property": "jest tests/property/localStorage-roundtrip.test.js"
+  },
+  "devDependencies": {
+    "fast-check": "3.22.0",
+    "jest": "29.7.0",
+    "@jest/globals": "29.7.0"
+  }
+}
